@@ -35,11 +35,19 @@ module Oclc
       params['ISSN']          = bib_record.isbn.first
       params['CallNumber']    = bib_record.call_number
       params['ESPNumber']     = bib_record.oclc_number
-      params['ItemNumber']    = (bib_record.barcodes.size == 1 ? bib_record.barcodes.first : '')
       params['LoanEdition']   = bib_record.edition
       params['LoanPlace']     = bib_record.pub_place
       params['LoanPublisher'] = bib_record.pub_name
       params['LoanDate']      = bib_record.pub_date
+
+      # Bib ID (001) goes to ItemNumber, as IDS Logic does.
+      params['ItemNumber']    = bib_record.id
+      # If the record has exactly one barcode (876 $p), it goes to SpecIns.
+      params['SpecIns']       = (bib_record.barcodes.size == 1 ? bib_record.barcodes.first : '')
+      # If the record has exactly one holding, its location goes to Location:
+      # name (852 $a) and code (852 $b), e.g. "Milstein [Butler] (mil)"
+      holding = (bib_record.holdings.size == 1 ? bib_record.holdings.first : nil)
+      params['Location']      = (holding ? "#{holding[:location_display]} (#{holding[:location_code]})" : '')
 
       return params
     end

@@ -1,3 +1,4 @@
+# Uses live CLIO records, so CLIO/Solr must be reachable.
 RSpec.describe 'FLI Paging' do
   it 'redirects SAC patron to ezproxy/illiad' do
     user = FactoryBot.create(:happyuser)
@@ -6,31 +7,27 @@ RSpec.describe 'FLI Paging' do
 
     get fli_paging_path('2049141')
 
-    illiad_params = [
-      'Action=10',
-      'CallNumber=E443+.H37+1997',
-      'CitedIn=CLIO_OPAC-PAGING',
-      'ESPNumber=36417797',
-      'Form=20',
-      'ISSN=9780195089837',
-      'ItemInfo2=123456789',
-      'ItemInfo4=EnhancedUndergraduate',
-      'ItemNumber=',
-      'LoanAuthor=Hartman%2C+Saidiya+V.',
-      'LoanDate=1997.',
-      'LoanEdition=',
-      'LoanPlace=New+York',
-      'LoanPublisher=Oxford+University+Press',
-      'LoanTitle=Scenes+of+subjection+%3A+terror%2C+slavery%2C+and+self-making+in+nineteenth-century+America',
-      'Notes=http%3A%2F%2Fclio.columbia.edu%2Fcatalog%2F2049141',
-      'Value=GenericRequestPDD',
-    ]
-
-    illiad_url = 'https://ezproxy.cul.columbia.edu/login?url=' +
-                 'https://columbia.illiad.oclc.org/illiad/zcu/illiad.dll?' +
-                 illiad_params.join('&')
-
-    expect(response).to redirect_to(illiad_url)
+    params = illiad_redirect_params(response)
+    expect(params.keys).to match_array(paging_fields)
+    expect(params).to include(
+      'Action'        => '10',
+      'Form'          => '20',
+      'Value'         => 'GenericRequestPDD',
+      'CitedIn'       => 'CLIO_OPAC-PAGING',
+      'CallNumber'    => 'E443 .H37 1997',
+      'ESPNumber'     => '36417797',
+      'ISSN'          => '9780195089837',
+      'ItemInfo2'     => '123456789',
+      'ItemInfo4'     => 'EnhancedUndergraduate',
+      'ItemNumber'    => '2049141',
+      'LoanAuthor'    => 'Hartman, Saidiya V.',
+      'LoanDate'      => '1997.',
+      'LoanEdition'   => '',
+      'LoanPlace'     => 'New York',
+      'LoanPublisher' => 'Oxford University Press',
+      'LoanTitle'     => 'Scenes of subjection : terror, slavery, and self-making in nineteenth-century America',
+      'Notes'         => 'http://clio.columbia.edu/catalog/2049141'
+    )
   end
 
   it 'redirects to REG patron to failure page' do
