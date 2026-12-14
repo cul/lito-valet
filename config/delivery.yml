@@ -23,7 +23,8 @@ standard_delivery_locations:
   - MR
   # LIBSYS-5898 - Remove Reid Hall as delivery option
   # - MZ
-  - CA
+  # LIBSYS-8388 - Science & Engineering renovation: temporarily removed
+  # - CA
   - SW
 
 # CUSTOMER CODES
@@ -110,7 +111,9 @@ off,ave:
   #   -  AR
 
 off,bio:
-  default:  CA
+  # LIBSYS-8388 - Science & Engineering renovation: temporarily removed
+  # default:  CA
+  default:  BU
 
 # LIBSYS-4603 - media material is physically fragile, 
 # it gets its own exclusive delivery code / tote.
@@ -133,7 +136,9 @@ off,bus:
   default:  BS
 
 off,che:
-  default:  CA
+  # LIBSYS-8388 - Science & Engineering renovation: temporarily removed
+  # default:  CA
+  default:  BU
 
 off,docs:
   default:  LE
@@ -151,7 +156,9 @@ off,docs:
 #   default:  EA
 
 off,eng:
-  default:  CA
+  # LIBSYS-8388 - Science & Engineering renovation: temporarily removed
+  # default:  CA
+  default:  BU
 
 off,fax:
   default:  AR
@@ -160,7 +167,9 @@ off,fax:
   #   -  AR
 
 off,glg:
-  default:  CA
+  # LIBSYS-8388 - Science & Engineering renovation: temporarily removed
+  # default:  CA
+  default:  BU
 
 # DEFAULT:  If there are no specific delivery rules defined for
 # a given offsite location, Valet uses the rules for 'OFF GLX'
@@ -168,7 +177,9 @@ off,glx:
   default:  BU
 
 off,gsc:
-  default:  CA
+  # LIBSYS-8388 - Science & Engineering renovation: temporarily removed
+  # default:  CA
+  default:  BU
 
 off,hsl:
   default:  HS
@@ -216,16 +227,22 @@ off,mvr:
     -  MR
 
 off,phy:
-  default:  CA
+  # LIBSYS-8388 - Science & Engineering renovation: temporarily removed
+  # default:  CA
+  default:  BU
 
 off,psy:
-  default:  CA
+  # LIBSYS-8388 - Science & Engineering renovation: temporarily removed
+  # default:  CA
+  default:  BU
 
 off,ref:
   default:  BU
 
 off,sci:
-  default:  CA
+  # LIBSYS-8388 - Science & Engineering renovation: temporarily removed
+  # default:  CA
+  default:  BU
 
 off,swx:
   default:  SW
