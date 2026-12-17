@@ -2,6 +2,10 @@ module Service
   class Base
     attr_accessor :error
 
+    # The request's query string exactly as received (still percent-encoded),
+    # set by FormsController.  Unlike params, it keeps repeated keys and their order.
+    attr_accessor :raw_query_string
+
     def initialize(config)
       @service_config = config
     end

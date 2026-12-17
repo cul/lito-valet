@@ -175,6 +175,10 @@ class FormsController < ApplicationController
     return error("Cannot constantize #{service_class_name}") if service_class_instance.nil?
 
     @service = service_class_instance.new(@service_config)
+
+    # Services that pass an OpenURL through (e.g. E-Link) need the original
+    # query string, because params collapses repeated keys (LIBSYS-7673)
+    @service.raw_query_string = request.query_string
   end
 
   # HELPER METHODS
