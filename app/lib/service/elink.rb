@@ -20,6 +20,11 @@ module Service
         params.permit!
         query_string = params.to_query
       end
+
+      # Drop exact duplicate key=value pairs.  WorldCat repeats some identical pairs
+      # (e.g. rft.genre=book twice), and FTF joins repeats with commas ("book,book")
+      # Repeated keys with DIFFERENT values (e.g. the two rft_id values) are kept.
+      query_string = query_string.split('&').uniq.join('&')
       Rails.logger.debug "E-Link query_string=#{query_string}"
 
       service_url = vendor_endpoint.to_s

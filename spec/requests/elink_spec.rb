@@ -24,4 +24,13 @@ RSpec.describe 'E-Link' do
     get "/elink?#{query}"
     expect(response.location).to eq("#{vendor_endpoint}?#{query}")
   end
+
+  # WorldCat sends some identical pairs twice (rft.genre=book); FTF would join them as "book,book"
+  it 'drops exact duplicate key=value pairs' do
+    sign_in FactoryBot.create(:happyuser)
+
+    vendor_endpoint = APP_CONFIG[:elink][:vendor_endpoint]
+    get '/elink?genre=book&rft.genre=book&rft_id=info%3Aoclcnum%2F1&rft.genre=book'
+    expect(response.location).to eq("#{vendor_endpoint}?genre=book&rft.genre=book&rft_id=info%3Aoclcnum%2F1")
+  end
 end
